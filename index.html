@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Entrega de Turno - Farmacia Hospitalaria</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 600px; margin: 20px auto; padding: 15px; background: #f4f7f6; }
+    .card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+    h2 { color: #0056b3; margin-top: 0; }
+    label { display: block; margin-top: 15px; font-weight: bold; font-size: 14px; }
+    input, select, textarea { width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+    button { margin-top: 20px; width: 100%; padding: 12px; background: #0056b3; color: white; border: none; border-radius: 4px; font-size: 16px; cursor: pointer; }
+    button:hover { background: #004494; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Bitácora de Entrega de Turno</h2>
+    <form action="https://formspree.io" method="POST">
+      <label>Turno que entrega:</label>
+      <select name="Turno" required>
+        <option value="Diurno">Diurno (Mañana)</option>
+        <option value="Vespertino">Vespertino (Tarde)</option>
+        <option value="Nocturno">Nocturno (Noche)</option>
+      </select>
+
+      <label>Quien ENTREGA (Nombre y cargo):</label>
+      <input type="text" name="Entrega" required placeholder="Ej. Lic. María Pérez">
+
+      <label>Quien RECIBE (Nombre y cargo):</label>
+      <input type="text" name="Recibe" required placeholder="Ej. Aux. Carlos Gómez">
+
+      <label>Control de Estupefacientes / Psicotrópicos:</label>
+      <select name="Controlados" required>
+        <option value="Conforme">Conteo físico realizado y 100% conforme</option>
+        <option value="CON NOVEDAD">CON NOVEDAD (Detallar abajo)</option>
+      </select>
+
+      <label>Temperatura de Neveras (°C):</label>
+      <input type="text" name="Temperatura" required placeholder="Ej. Nevera 1: 4.5°C / Nevera 2: 5.0°C">
+
+      <label>Estado de Unidosis y Pedidos Urgentes:</label>
+      <textarea name="Unidosis_Pendientes" rows="3" required placeholder="Indicar carros cerrados o pendientes..."></textarea>
+
+      <label>Quiebres de stock / Fallas / Observaciones:</label>
+      <textarea name="Observaciones" rows="3" placeholder="Detalles adicionales o novedades..."></textarea>
+
+      <button type="submit">Registrar Entrega de Turno</button>
+    </form>
+  </div>
+</body>
+</html>
