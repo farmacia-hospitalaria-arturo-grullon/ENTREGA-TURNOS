@@ -4,7 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Entrega de Turno - Farmacia Central HIRUDAG</title>
-  <script src="https://cloudflare.com"></script>
   <style>
     body { font-family: Arial, sans-serif; max-width: 680px; margin: 20px auto; padding: 15px; background: #f0f4f8; }
     .card { background: white; padding: 25px; border-radius: 10px; box-shadow: 0 3px 10px rgba(0,0,0,0.1); border-top: 6px solid #004b73; }
@@ -19,16 +18,14 @@
     th, td { border: 1px solid #cbd5e1; padding: 8px; text-align: left; }
     th { background-color: #004b73; color: white; font-size: 13px; }
     td input { margin-top: 0; padding: 6px; text-align: center; font-weight: bold; }
-    button { margin-top: 12px; width: 100%; padding: 14px; background: #004b73; color: white; border: none; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; transition: background 0.2s; }
+    button { margin-top: 15px; width: 100%; padding: 14px; background: #004b73; color: white; border: none; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; transition: background 0.2s; }
     button:hover { background: #29abe2; }
-    .btn-pdf { background: #475569; margin-top: 25px; }
-    .btn-pdf:hover { background: #334155; }
-    .btn-wa { background: #25D366; }
+    .btn-wa { margin-top: 25px; background: #25D366; }
     .btn-wa:hover { background: #1ebe5d; }
   </style>
 </head>
 <body>
-  <div class="card" id="documento-pdf">
+  <div class="card">
     <div class="header-hospital">
       <div class="logo-h">H</div>
       <div class="hospital-info">
@@ -37,12 +34,9 @@
       </div>
     </div>
 
-    <form action="https://formspree.io/f/xeagwdpa" method="POST">
+    <form action="https://formspree.io" method="POST">
       
       <h3>1. Datos del Relevo de Guardia</h3>
-      <label>Fecha y Hora de Entrega:</label>
-     <input type="text" id="fechaHora" name="Fecha_Hora" required>
-
       <label>Turno que entrega:</label>
       <select id="turno" name="Turno" required>
         <option value="Diurno (Mañana)">Diurno (Mañana)</option>
@@ -123,36 +117,15 @@
       <label>Quiebres de stock / Fallas / Observaciones:</label>
       <textarea id="observaciones" name="Observaciones" rows="3" placeholder="Detalles adicionales, entrega de llaves o novedades..."></textarea>
 
-      <div data-html2canvas-ignore="true">
-        <button type="button" class="btn-pdf" onclick="descargarPDF()">📄 1. Descargar PDF</button>
-        <button type="button" class="btn-wa" onclick="enviarWhatsApp()">📲 2. Enviar por WhatsApp</button>
-        <button type="submit">✅ 3. Registrar Entrega de Turno</button>
-      </div>
+      <button type="button" class="btn-wa" onclick="enviarWhatsApp()">📲 1. Enviar Resumen por WhatsApp</button>
+      <button type="submit">✅ 2. Registrar Entrega de Turno</button>
     </form>
   </div>
 
   <script>
-    const ahora = new Date();
-    ahora.setMinutes(ahora.getMinutes() - ahora.getTimezoneOffset());
-  document.getElementById('fechaHora').value = ahora.toLocaleDateString('es-DO') + ' ' + ahora.toLocaleTimeString('es-DO', {hour: '2-digit', minute:'2-digit'});
-
-    function descargarPDF() {
-      const elemento = document.getElementById('documento-pdf');
-      const fechaVal = document.getElementById('fechaHora').value.slice(0, 10) || 'Turno';
-      html2pdf().set({
-        margin: 0.3,
-        filename: 'Entrega_Turno_Farmacia_' + fechaVal + '.pdf',
-        image: { type: 'jpeg', quality: 0.98 },
-        html2canvas: { scale: 2 },
-        jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' }
-      }).from(elemento).save();
-    }
-
     function enviarWhatsApp() {
-      const fechaVal = document.getElementById('fechaHora').value.replace('T', ' ');
       const textoWA = 
         "*📋 ENTREGA DE TURNO - FARMACIA CENTRAL HIRUDAG*\n" +
-        "*Fecha/Hora:* " + fechaVal + "\n" +
         "*Turno:* " + document.getElementById('turno').value + "\n" +
         "*Entrega:* " + document.getElementById('quienEntrega').value + "\n" +
         "*Recibe:* " + document.getElementById('quienRecibe').value + "\n\n" +
