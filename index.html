@@ -5,19 +5,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Entrega de Turno - Farmacia Hospitalaria</title>
   <style>
-    body { font-family: Arial, sans-serif; max-width: 600px; margin: 20px auto; padding: 15px; background: #f4f7f6; }
+    body { font-family: Arial, sans-serif; max-width: 650px; margin: 20px auto; padding: 15px; background: #f4f7f6; }
     .card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
-    h2 { color: #0056b3; margin-top: 0; }
-    label { display: block; margin-top: 15px; font-weight: bold; font-size: 14px; }
-    input, select, textarea { width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
-    button { margin-top: 20px; width: 100%; padding: 12px; background: #0056b3; color: white; border: none; border-radius: 4px; font-size: 16px; cursor: pointer; }
+    h2 { color: #0056b3; margin-top: 0; border-bottom: 2px solid #0056b3; padding-bottom: 8px; }
+    h3 { color: #333; margin-top: 20px; font-size: 16px; background: #eef4fa; padding: 8px; border-left: 4px solid #0056b3; }
+    label { display: block; margin-top: 12px; font-weight: bold; font-size: 14px; }
+    input, select, textarea { width: 100%; padding: 9px; margin-top: 5px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 14px; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+    th { background-color: #f0f4f8; }
+    td input { margin-top: 0; padding: 6px; }
+    button { margin-top: 25px; width: 100%; padding: 14px; background: #0056b3; color: white; border: none; border-radius: 4px; font-size: 16px; font-weight: bold; cursor: pointer; }
     button:hover { background: #004494; }
   </style>
 </head>
 <body>
   <div class="card">
-    <h2>Bitácora de Entrega de Turno</h2>
+    <h2>Bitácora de Entrega de Turno - Farmacia</h2>
     <form action="https://formspree.io" method="POST">
+      
+      <h3>1. Datos del Relevo</h3>
       <label>Turno que entrega:</label>
       <select name="Turno" required>
         <option value="Diurno">Diurno (Mañana)</option>
@@ -31,12 +38,48 @@
       <label>Quien RECIBE (Nombre y cargo):</label>
       <input type="text" name="Recibe" required placeholder="Ej. Aux. Carlos Gómez">
 
-      <label>Control de Estupefacientes / Psicotrópicos:</label>
-      <select name="Controlados" required>
-        <option value="Conforme">Conteo físico realizado y 100% conforme</option>
-        <option value="CON NOVEDAD">CON NOVEDAD (Detallar abajo)</option>
+      <h3>2. Control de Sustancias Controladas (DNCD)</h3>
+      <label>Estado general de caja fuerte y recetas especiales (DNCD):</label>
+      <select name="Estado_DNCD" required>
+        <option value="Conforme">Conteo físico 100% conforme con libro y recetas</option>
+        <option value="CON NOVEDAD">CON NOVEDAD / Descuadre (Detallar abajo)</option>
       </select>
 
+      <table>
+        <thead>
+          <tr>
+            <th>Medicamento Controlado</th>
+            <th style="width: 30%;">Stock Físico (Unid/Amp)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Morfina (Ampollas)</td>
+            <td><input type="number" name="Stock_Morfina" min="0" required placeholder="0"></td>
+          </tr>
+          <tr>
+            <td>Fentanilo (Ampollas)</td>
+            <td><input type="number" name="Stock_Fentanilo" min="0" required placeholder="0"></td>
+          </tr>
+          <tr>
+            <td>Midazolam (Ampollas)</td>
+            <td><input type="number" name="Stock_Midazolam" min="0" required placeholder="0"></td>
+          </tr>
+          <tr>
+            <td>Diazepam (Ampollas/Tab)</td>
+            <td><input type="number" name="Stock_Diazepam" min="0" required placeholder="0"></td>
+          </tr>
+          <tr>
+            <td>Petidina / Meperidina</td>
+            <td><input type="number" name="Stock_Petidina" min="0" required placeholder="0"></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <label>Otros controlados / Folio de recetas DNCD recibidas:</label>
+      <input type="text" name="Otros_Controlados_DNCD" placeholder="Ej. Tramadol: 20 amp | Recetas archivadas: #104-#106">
+
+      <h3>3. Cadena de Frío y Operatividad</h3>
       <label>Temperatura de Neveras (°C):</label>
       <input type="text" name="Temperatura" required placeholder="Ej. Nevera 1: 4.5°C / Nevera 2: 5.0°C">
 
