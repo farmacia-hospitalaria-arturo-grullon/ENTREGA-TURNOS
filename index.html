@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Entrega de Turno - Farmacia HIRUDAG</title>
+  <title>Entrega de Turno - Farmacia Central HIRUDAG</title>
   <style>
     body { font-family: Arial, sans-serif; max-width: 680px; margin: 20px auto; padding: 15px; background: #f0f4f8; }
     .card { background: white; padding: 25px; border-radius: 10px; box-shadow: 0 3px 10px rgba(0,0,0,0.1); border-top: 6px solid #004b73; }
@@ -27,8 +27,8 @@
     <div class="header-hospital">
       <div class="logo-h">H</div>
       <div class="hospital-info">
-        <h1>Hospital Infantil Regional Universitario Dr. Arturo Grullón</h1>
-        <p>Departamento de Farmacia • Bitácora de Entrega de Turno</p>
+        <h1>Hospital Regional Infantil Dr. Arturo Grullón</h1>
+        <p>Farmacia Central • Bitácora Oficial de Entrega de Turno</p>
       </div>
     </div>
 
@@ -48,52 +48,64 @@
       <label>Quien RECIBE (Nombre y cargo):</label>
       <input type="text" name="Recibe" required placeholder="Ej. Aux. Carlos Gómez – Técnico de Farmacia">
 
-      <h3>2. Inventario de Sustancias Controladas (DNCD)</h3>
-      <label>Verificación de caja fuerte y recetas especiales DNCD:</label>
-      <select name="Estado_DNCD" required>
-        <option value="Conforme">Conteo físico 100% conforme con libro y recetas</option>
+      <h3>2. Medicamentos Sujetos a Receta Médica Controlada (Circular Oficial)</h3>
+      <label>Verificación física, libro de control y recetas médicas controladas:</label>
+      <select name="Estado_Controlados" required>
+        <option value="Conforme">Conteo físico 100% conforme con libro y recetas archivadas</option>
         <option value="CON NOVEDAD">CON NOVEDAD / Descuadre (Detallar en observaciones)</option>
       </select>
 
       <table>
         <thead>
           <tr>
-            <th>Medicamento Controlado (Cuadro Pediátrico)</th>
+            <th>Medicamento Controlado (Lista Exclusiva)</th>
             <th style="width: 32%; text-align: center;">Stock Físico (Unid/Amp)</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td>Fentanilo (Ampollas)</td>
-            <td><input type="number" name="Stock_Fentanilo" min="0" required placeholder="0"></td>
+            <td>1. Diazepam</td>
+            <td><input type="number" name="1_Diazepam" min="0" required placeholder="0"></td>
           </tr>
           <tr>
-            <td>Morfina (Ampollas)</td>
-            <td><input type="number" name="Stock_Morfina" min="0" required placeholder="0"></td>
+            <td>2. Sulfato de efedrina</td>
+            <td><input type="number" name="2_Sulfato_Efedrina" min="0" required placeholder="0"></td>
           </tr>
           <tr>
-            <td>Midazolam (Ampollas)</td>
-            <td><input type="number" name="Stock_Midazolam" min="0" required placeholder="0"></td>
+            <td>3. Morfina</td>
+            <td><input type="number" name="3_Morfina" min="0" required placeholder="0"></td>
           </tr>
           <tr>
-            <td>Diazepam (Ampollas / Tabletas)</td>
-            <td><input type="number" name="Stock_Diazepam" min="0" required placeholder="0"></td>
+            <td>4. Fentanilo</td>
+            <td><input type="number" name="4_Fentanilo" min="0" required placeholder="0"></td>
           </tr>
           <tr>
-            <td>Fenobarbital (Ampollas / Tabletas)</td>
-            <td><input type="number" name="Stock_Fenobarbital" min="0" required placeholder="0"></td>
+            <td>5. Tramadol</td>
+            <td><input type="number" name="5_Tramadol" min="0" required placeholder="0"></td>
           </tr>
           <tr>
-            <td>Ketamina / Petidina</td>
-            <td><input type="number" name="Stock_Ketamina_Petidina" min="0" required placeholder="0"></td>
+            <td>6. Midazolam</td>
+            <td><input type="number" name="6_Midazolam" min="0" required placeholder="0"></td>
+          </tr>
+          <tr>
+            <td>7. Ketamina</td>
+            <td><input type="number" name="7_Ketamina" min="0" required placeholder="0"></td>
+          </tr>
+          <tr>
+            <td>8. Naloxona</td>
+            <td><input type="number" name="8_Naloxona" min="0" required placeholder="0"></td>
           </tr>
         </tbody>
       </table>
 
-      <label>Otros controlados / Folios de recetas DNCD recibidas:</label>
-      <input type="text" name="Otros_Controlados_DNCD" placeholder="Ej. Tramadol: 15 amp | Recetas archivadas: #201-#204">
+      <label>Folios de recetas controladas recibidas en el turno:</label>
+      <input type="text" name="Folios_Recetas_Controladas" placeholder="Ej. Recetas archivadas: #101 a #105 (o 'Sin despachos en el turno')">
 
-      <h3>3. Cadena de Frío y Operatividad del Servicio</h3>
+      <h3>3. Visado de Antibióticos (Infectología y Farmacia Central)</h3>
+      <label>Control de antibióticos visados / pendientes de autorización por Infectología:</label>
+      <textarea name="Visado_Antibioticos_Infectologia" rows="2" required placeholder="Indicar antibióticos despachados con visado de Infectología, pendientes de aprobación o escribir 'Sin novedades'..."></textarea>
+
+      <h3>4. Cadena de Frío y Operatividad del Servicio</h3>
       <label>Temperatura de Neveras (°C):</label>
       <input type="text" name="Temperatura" required placeholder="Ej. Nevera 1: 4.2°C / Nevera 2: 5.0°C">
 
@@ -101,7 +113,7 @@
       <textarea name="Unidosis_Pendientes" rows="3" required placeholder="Indicar carros cerrados o pedidos urgentes pendientes..."></textarea>
 
       <label>Quiebres de stock / Fallas / Observaciones:</label>
-      <textarea name="Observaciones" rows="3" placeholder="Detalles adicionales, llaves entregadas o novedades..."></textarea>
+      <textarea name="Observaciones" rows="3" placeholder="Detalles adicionales, entrega de llaves o novedades..."></textarea>
 
       <button type="submit">Registrar Entrega de Turno</button>
     </form>
