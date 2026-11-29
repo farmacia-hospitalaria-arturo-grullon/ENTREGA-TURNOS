@@ -19,11 +19,14 @@
     th, td { border: 1px solid #cbd5e1; padding: 8px; text-align: left; }
     th { background-color: #004b73; color: white; font-size: 13px; }
     td input { margin-top: 0; padding: 6px; text-align: center; font-weight: bold; }
-    button { margin-top: 25px; width: 100%; padding: 14px; background: #004b73; color: white; border: none; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; transition: background 0.2s; }
-    button:hover { background: #29abe2; }
-    .btn-whatsapp { display: none; margin-top: 12px; width: 100%; padding: 14px; background: #25D366; color: white; text-align: center; text-decoration: none; border-radius: 6px; font-size: 16px; font-weight: bold; box-sizing: border-box; }
-    .btn-whatsapp:hover { background: #1ebe5d; }
-    #mensaje-estado { display: none; margin-top: 15px; padding: 15px; border-radius: 6px; font-weight: bold; text-align: center; }
+    .btn-grupo { margin-top: 22px; display: flex; flex-direction: column; gap: 10px; }
+    .btn { width: 100%; padding: 14px; color: white; border: none; border-radius: 6px; font-size: 15px; font-weight: bold; cursor: pointer; text-align: center; }
+    .btn-pdf { background: #475569; }
+    .btn-pdf:hover { background: #334155; }
+    .btn-wa { background: #25D366; }
+    .btn-wa:hover { background: #1ebe5d; }
+    .btn-enviar { background: #004b73; font-size: 16px; }
+    .btn-enviar:hover { background: #29abe2; }
   </style>
 </head>
 <body>
@@ -36,7 +39,7 @@
       </div>
     </div>
 
-    <form id="turnoForm">
+    <form action="https://formspree.io" method="POST">
       <h3>1. Datos del Relevo de Guardia</h3>
       <label>Fecha y Hora de Entrega:</label>
       <input type="datetime-local" id="fechaHora" name="Fecha_Hora" required>
@@ -49,10 +52,10 @@
       </select>
 
       <label>Quien ENTREGA (Nombre y cargo):</label>
-      <input type="text" id="quienEntrega" name="Quien Entrega" required placeholder="Ej. Lic. María Pérez – Farmacéutica">
+      <input type="text" id="quienEntrega" name="Quien_Entrega" required placeholder="Ej. Lic. María Pérez – Farmacéutica">
 
       <label>Quien RECIBE (Nombre y cargo):</label>
-      <input type="text" id="quienRecibe" name="Recibe" required placeholder="Ej. Aux. Carlos Gómez – Técnico de Farmacia">
+      <input type="text" id="quienRecibe" name="Quien_Recibe" required placeholder="Ej. Aux. Carlos Gómez – Técnico de Farmacia">
 
       <h3>2. Medicamentos Sujetos a Receta Médica Controlada (Circular Oficial)</h3>
       <label>Verificación física, libro de control y recetas médicas controladas:</label>
@@ -69,47 +72,23 @@
           </tr>
         </thead>
         <tbody>
-          <tr>
-            <td>1. Diazepam</td>
-            <td><input type="number" id="m1" name="1_Diazepam" min="0" required placeholder="0"></td>
-          </tr>
-          <tr>
-            <td>2. Sulfato de efedrina</td>
-            <td><input type="number" id="m2" name="2_Sulfato_Efedrina" min="0" required placeholder="0"></td>
-          </tr>
-          <tr>
-            <td>3. Morfina</td>
-            <td><input type="number" id="m3" name="3_Morfina" min="0" required placeholder="0"></td>
-          </tr>
-          <tr>
-            <td>4. Fentanilo</td>
-            <td><input type="number" id="m4" name="4_Fentanilo" min="0" required placeholder="0"></td>
-          </tr>
-          <tr>
-            <td>5. Tramadol</td>
-            <td><input type="number" id="m5" name="5_Tramadol" min="0" required placeholder="0"></td>
-          </tr>
-          <tr>
-            <td>6. Midazolam</td>
-            <td><input type="number" id="m6" name="6_Midazolam" min="0" required placeholder="0"></td>
-          </tr>
-          <tr>
-            <td>7. Ketamina</td>
-            <td><input type="number" id="m7" name="7_Ketamina" min="0" required placeholder="0"></td>
-          </tr>
-          <tr>
-            <td>8. Naloxona</td>
-            <td><input type="number" id="m8" name="8_Naloxona" min="0" required placeholder="0"></td>
-          </tr>
+          <tr><td>1. Diazepam</td><td><input type="number" id="m1" name="1_Diazepam" min="0" required placeholder="0"></td></tr>
+          <tr><td>2. Sulfato de efedrina</td><td><input type="number" id="m2" name="2_Sulfato_Efedrina" min="0" required placeholder="0"></td></tr>
+          <tr><td>3. Morfina</td><td><input type="number" id="m3" name="3_Morfina" min="0" required placeholder="0"></td></tr>
+          <tr><td>4. Fentanilo</td><td><input type="number" id="m4" name="4_Fentanilo" min="0" required placeholder="0"></td></tr>
+          <tr><td>5. Tramadol</td><td><input type="number" id="m5" name="5_Tramadol" min="0" required placeholder="0"></td></tr>
+          <tr><td>6. Midazolam</td><td><input type="number" id="m6" name="6_Midazolam" min="0" required placeholder="0"></td></tr>
+          <tr><td>7. Ketamina</td><td><input type="number" id="m7" name="7_Ketamina" min="0" required placeholder="0"></td></tr>
+          <tr><td>8. Naloxona</td><td><input type="number" id="m8" name="8_Naloxona" min="0" required placeholder="0"></td></tr>
         </tbody>
       </table>
 
       <label>Folios de recetas controladas recibidas en el turno:</label>
-      <input type="text" id="folios" name="Folios_Recetas_Controladas" placeholder="Ej. Recetas archivadas: #101 a #105 (o 'Sin despachos en el turno')">
+      <input type="text" id="folios" name="Folios_Recetas_Controladas" placeholder="Ej. Recetas archivadas: #101 a #105">
 
       <h3>3. Visado de Antibióticos (Infectología y Farmacia Central)</h3>
       <label>Control de antibióticos visados / pendientes de autorización por Infectología:</label>
-      <textarea id="infectologia" name="Visado_Antibioticos_Infectologia" rows="2" required placeholder="Indicar antibióticos despachados con visado de Infectología, pendientes de aprobación o escribir 'Sin novedades'..."></textarea>
+      <textarea id="infectologia" name="Visado_Antibioticos_Infectologia" rows="2" required placeholder="Indicar antibióticos despachados con visado o escribir 'Sin novedades'..."></textarea>
 
       <h3>4. Cadena de Frío y Operatividad del Servicio</h3>
       <label>Temperatura de Neveras (°C):</label>
@@ -121,46 +100,33 @@
       <label>Quiebres de stock / Fallas / Observaciones:</label>
       <textarea id="observaciones" name="Observaciones" rows="3" placeholder="Detalles adicionales, entrega de llaves o novedades..."></textarea>
 
-      <button type="submit" id="btnEnviar" data-html2canvas-ignore="true">1. Registrar Entrega y Descargar PDF</button>
-      <div id="mensaje-estado" data-html2canvas-ignore="true"></div>
-      <a id="btnWhatsApp" class="btn-whatsapp" target="_blank" data-html2canvas-ignore="true">2. 📲 Enviar Texto al Grupo de WhatsApp</a>
+      <div class="btn-grupo" data-html2canvas-ignore="true">
+        <button type="button" class="btn btn-pdf" onclick="descargarPDF()">📄 1. Descargar PDF</button>
+        <button type="button" class="btn btn-wa" onclick="enviarWhatsApp()">📲 2. Enviar Texto al Grupo de WhatsApp</button>
+        <button type="submit" class="btn btn-enviar">✅ 3. Registrar Entrega (Enviar a Formspree y Correo)</button>
+      </div>
     </form>
   </div>
 
   <script>
-    // Cargar fecha y hora actual por defecto, pero editable
     const ahora = new Date();
     ahora.setMinutes(ahora.getMinutes() - ahora.getTimezoneOffset());
     document.getElementById('fechaHora').value = ahora.toISOString().slice(0, 16);
 
-    const form = document.getElementById('turnoForm');
-    const estado = document.getElementById('mensaje-estado');
-    const btn = document.getElementById('btnEnviar');
-    const btnWA = document.getElementById('btnWhatsApp');
-
-    form.addEventListener('submit', function(e) {
-      e.preventDefault();
-      btn.disabled = true;
-      btn.textContent = 'Procesando PDF y enviando...';
-
-      const fechaVal = document.getElementById('fechaHora').value.replace('T', ' ');
-
-      // 1. Generar y descargar PDF
+    function descargarPDF() {
       const elemento = document.getElementById('documento-pdf');
-      const fechaArchivo = fechaVal.slice(0, 10) || 'Reporte';
-      const opt = {
+      const fechaVal = document.getElementById('fechaHora').value.slice(0, 10) || 'Turno';
+      html2pdf().set({
         margin: 0.3,
-        filename: 'Entrega_Turno_Farmacia_' + fechaArchivo + '.pdf',
+        filename: 'Entrega_Turno_Farmacia_' + fechaVal + '.pdf',
         image: { type: 'jpeg', quality: 0.98 },
-        html2canvas: { scale: 2, useCORS: true },
+        html2canvas: { scale: 2 },
         jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' }
-      };
-      
-      if (typeof html2pdf !== 'undefined') {
-        html2pdf().set(opt).from(elemento).save();
-      }
+      }).from(elemento).save();
+    }
 
-      // 2. Preparar texto para WhatsApp
+    function enviarWhatsApp() {
+      const fechaVal = document.getElementById('fechaHora').value.replace('T', ' ');
       const textoWA = 
         "*📋 ENTREGA DE TURNO - FARMACIA CENTRAL HIRUDAG*\n" +
         "*Fecha/Hora:* " + fechaVal + "\n" +
@@ -178,3 +144,12 @@
         "• Naloxona: " + document.getElementById('m8').value + "\n" +
         "• Folios: " + (document.getElementById('folios').value || "N/A") + "\n\n" +
         "*🦠 VISADO INFECTOLOGÍA:* " + document.getElementById('infectologia').value + "\n" +
+        "*❄️ NEVERAS:* " + document.getElementById('temperatura').value + "\n" +
+        "*🏥 UNIDOSIS/URG:* " + document.getElementById('unidosis').value + "\n" +
+        "*📝 OBS:* " + (document.getElementById('observaciones').value || "Sin novedad");
+
+      window.open("https://wa.me" + encodeURIComponent(textoWA), "_blank");
+    }
+  </script>
+</body>
+</html>
