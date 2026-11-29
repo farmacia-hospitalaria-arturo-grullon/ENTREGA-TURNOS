@@ -18,17 +18,8 @@
     th, td { border: 1px solid #cbd5e1; padding: 8px; text-align: left; }
     th { background-color: #004b73; color: white; font-size: 13px; }
     td input { margin-top: 0; padding: 6px; text-align: center; font-weight: bold; }
-    button { margin-top: 12px; width: 100%; padding: 14px; background: #004b73; color: white; border: none; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; transition: background 0.2s; }
+    button { margin-top: 25px; width: 100%; padding: 14px; background: #004b73; color: white; border: none; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; transition: background 0.2s; }
     button:hover { background: #29abe2; }
-    .btn-pdf { margin-top: 25px; background: #475569; }
-    .btn-pdf:hover { background: #334155; }
-    .btn-wa { background: #25D366; }
-    .btn-wa:hover { background: #1ebe5d; }
-     {
-      body { background: white; margin: 0; padding: 0; }
-      .card { box-shadow: none; border-top: none; padding: 0; }
-      .no-imprimir { display: none !important; }
-    }
   </style>
 </head>
 <body>
@@ -41,7 +32,7 @@
       </div>
     </div>
 
-    <form id="formTurno" action="https://formspree.io" method="POST">
+    <form action="https://formspree.io/f/xeagwdpa" method="POST">
       
       <h3>1. Datos del Relevo de Guardia</h3>
       <label>Turno que entrega:</label>
@@ -124,39 +115,8 @@
       <label>Quiebres de stock / Fallas / Observaciones:</label>
       <textarea name="Observaciones" rows="3" placeholder="Detalles adicionales, entrega de llaves o novedades..."></textarea>
 
-      <div class="no-imprimir">
-        <button type="button" class="btn-pdf" ()">📄 1. Guardar / Descargar PDF</button>
-        <button type="button" class="btn-wa" onclick="enviarWhatsApp()">📲 2. copiar texto</button>
-        <button type="submit">✅ 3. Registrar Entrega de Turno</button>
-      </div>
+      <button type="submit">Registrar Entrega de Turno</button>
     </form>
   </div>
-
-  <script>
-    function enviarWhatsApp() {
-      const f = document.getElementById('formTurno');
-      const texto = 
-        "*📋 ENTREGA DE TURNO - FARMACIA CENTRAL HIRUDAG*\n" +
-        "*Turno:* " + f.elements['Turno'].value + "\n" +
-        "*Entrega:* " + f.elements['Quien Entrega'].value + "\n" +
-        "*Recibe:* " + f.elements['Recibe'].value + "\n\n" +
-        "*💊 CONTROLADOS:* " + f.elements['Estado_Controlados'].value + "\n" +
-        "• Diazepam: " + f.elements['1_Diazepam'].value + "\n" +
-        "• Sulf. Efedrina: " + f.elements['2_Sulfato_Efedrina'].value + "\n" +
-        "• Morfina: " + f.elements['3_Morfina'].value + "\n" +
-        "• Fentanilo: " + f.elements['4_Fentanilo'].value + "\n" +
-        "• Tramadol: " + f.elements['5_Tramadol'].value + "\n" +
-        "• Midazolam: " + f.elements['6_Midazolam'].value + "\n" +
-        "• Ketamina: " + f.elements['7_Ketamina'].value + "\n" +
-        "• Naloxona: " + f.elements['8_Naloxona'].value + "\n" +
-        "• Folios: " + (f.elements['Folios_Recetas_Controladas'].value || "N/A") + "\n\n" +
-        "*🦠 VISADO INFECTOLOGÍA:* " + f.elements['Visado_Antibioticos_Infectologia'].value + "\n" +
-        "*❄️ NEVERAS:* " + f.elements['Temperatura'].value + "\n" +
-        "*🏥 UNIDOSIS/URG:* " + f.elements['Unidosis_Pendientes'].value + "\n" +
-        "*📝 OBS:* " + (f.elements['Observaciones'].value || "Sin novedad");
-
-      window.open("https://wa.me" + encodeURIComponent(texto), "_blank");
-    }
-  </script>
 </body>
 </html>
