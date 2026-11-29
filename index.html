@@ -18,10 +18,8 @@
     th, td { border: 1px solid #cbd5e1; padding: 8px; text-align: left; }
     th { background-color: #004b73; color: white; font-size: 13px; }
     td input { margin-top: 0; padding: 6px; text-align: center; font-weight: bold; }
-    button { margin-top: 15px; width: 100%; padding: 14px; background: #004b73; color: white; border: none; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; transition: background 0.2s; }
+    button { margin-top: 25px; width: 100%; padding: 14px; background: #004b73; color: white; border: none; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; transition: background 0.2s; }
     button:hover { background: #29abe2; }
-    .btn-wa { margin-top: 25px; background: #25D366; }
-    .btn-wa:hover { background: #1ebe5d; }
   </style>
 </head>
 <body>
@@ -34,25 +32,25 @@
       </div>
     </div>
 
-    <form action="https://formspree.io" method="POST">
+    <form action="https://formspree.io/f/xeagwdpa" method="POST">
       
       <h3>1. Datos del Relevo de Guardia</h3>
       <label>Turno que entrega:</label>
-      <select id="turno" name="Turno" required>
+      <select name="Turno" required>
         <option value="Diurno (Mañana)">Diurno (Mañana)</option>
         <option value="Vespertino (Tarde)">Vespertino (Tarde)</option>
         <option value="Nocturno (Noche)">Nocturno (Noche)</option>
       </select>
 
       <label>Quien ENTREGA (Nombre y cargo):</label>
-      <input type="text" id="quienEntrega" name="Quien Entrega" required placeholder="Ej. Lic. María Pérez – Farmacéutica">
+      <input type="text" name="Quien Entrega" required placeholder="Ej. Lic. María Pérez – Farmacéutica">
 
       <label>Quien RECIBE (Nombre y cargo):</label>
-      <input type="text" id="quienRecibe" name="Recibe" required placeholder="Ej. Aux. Carlos Gómez – Técnico de Farmacia">
+      <input type="text" name="Recibe" required placeholder="Ej. Aux. Carlos Gómez – Técnico de Farmacia">
 
       <h3>2. Medicamentos Sujetos a Receta Médica Controlada (Circular Oficial)</h3>
       <label>Verificación física, libro de control y recetas médicas controladas:</label>
-      <select id="estadoControlados" name="Estado_Controlados" required>
+      <select name="Estado_Controlados" required>
         <option value="Conforme">Conteo físico 100% conforme con libro y recetas archivadas</option>
         <option value="CON NOVEDAD">CON NOVEDAD / Descuadre (Detallar en observaciones)</option>
       </select>
@@ -67,85 +65,58 @@
         <tbody>
           <tr>
             <td>1. Diazepam</td>
-            <td><input type="number" id="m1" name="1_Diazepam" min="0" required placeholder="0"></td>
+            <td><input type="number" name="1_Diazepam" min="0" required placeholder="0"></td>
           </tr>
           <tr>
             <td>2. Sulfato de efedrina</td>
-            <td><input type="number" id="m2" name="2_Sulfato_Efedrina" min="0" required placeholder="0"></td>
+            <td><input type="number" name="2_Sulfato_Efedrina" min="0" required placeholder="0"></td>
           </tr>
           <tr>
             <td>3. Morfina</td>
-            <td><input type="number" id="m3" name="3_Morfina" min="0" required placeholder="0"></td>
+            <td><input type="number" name="3_Morfina" min="0" required placeholder="0"></td>
           </tr>
           <tr>
             <td>4. Fentanilo</td>
-            <td><input type="number" id="m4" name="4_Fentanilo" min="0" required placeholder="0"></td>
+            <td><input type="number" name="4_Fentanilo" min="0" required placeholder="0"></td>
           </tr>
           <tr>
             <td>5. Tramadol</td>
-            <td><input type="number" id="m5" name="5_Tramadol" min="0" required placeholder="0"></td>
+            <td><input type="number" name="5_Tramadol" min="0" required placeholder="0"></td>
           </tr>
           <tr>
             <td>6. Midazolam</td>
-            <td><input type="number" id="m6" name="6_Midazolam" min="0" required placeholder="0"></td>
+            <td><input type="number" name="6_Midazolam" min="0" required placeholder="0"></td>
           </tr>
           <tr>
             <td>7. Ketamina</td>
-            <td><input type="number" id="m7" name="7_Ketamina" min="0" required placeholder="0"></td>
+            <td><input type="number" name="7_Ketamina" min="0" required placeholder="0"></td>
           </tr>
           <tr>
             <td>8. Naloxona</td>
-            <td><input type="number" id="m8" name="8_Naloxona" min="0" required placeholder="0"></td>
+            <td><input type="number" name="8_Naloxona" min="0" required placeholder="0"></td>
           </tr>
         </tbody>
       </table>
 
       <label>Folios de recetas controladas recibidas en el turno:</label>
-      <input type="text" id="folios" name="Folios_Recetas_Controladas" placeholder="Ej. Recetas archivadas: #101 a #105 (o 'Sin despachos en el turno')">
+      <input type="text" name="Folios_Recetas_Controladas" placeholder="Ej. Recetas archivadas: #101 a #105 (o 'Sin despachos en el turno')">
 
       <h3>3. Visado de Antibióticos (Infectología y Farmacia Central)</h3>
       <label>Control de antibióticos visados / pendientes de autorización por Infectología:</label>
-      <textarea id="infectologia" name="Visado_Antibioticos_Infectologia" rows="2" required placeholder="Indicar antibióticos despachados con visado de Infectología, pendientes de aprobación o escribir 'Sin novedades'..."></textarea>
+      <textarea name="Visado_Antibioticos_Infectologia" rows="2" required placeholder="Indicar antibióticos despachados con visado de Infectología, pendientes de aprobación o escribir 'Sin novedades'..."></textarea>
 
       <h3>4. Cadena de Frío y Operatividad del Servicio</h3>
       <label>Temperatura de Neveras (°C):</label>
-      <input type="text" id="temperatura" name="Temperatura" required placeholder="Ej. Nevera 1: 4.2°C / Nevera 2: 5.0°C">
+      <input type="text" name="Temperatura" required placeholder="Ej. Nevera 1: 4.2°C / Nevera 2: 5.0°C">
 
       <label>Estado de Unidosis, UCI, Urgencia y Emergencia:</label>
-      <textarea id="unidosis" name="Unidosis_Pendientes" rows="3" required placeholder="Indicar carros cerrados o pedidos urgentes pendientes..."></textarea>
+      <textarea name="Unidosis_Pendientes" rows="3" required placeholder="Indicar carros cerrados o pedidos urgentes pendientes..."></textarea>
 
       <label>Quiebres de stock / Fallas / Observaciones:</label>
-      <textarea id="observaciones" name="Observaciones" rows="3" placeholder="Detalles adicionales, entrega de llaves o novedades..."></textarea>
+      <textarea name="Observaciones" rows="3" placeholder="Detalles adicionales, entrega de llaves o novedades..."></textarea>
 
-      <button type="button" class="btn-wa" onclick="enviarWhatsApp()">📲 1. Enviar Resumen por WhatsApp</button>
-      <button type="submit">✅ 2. Registrar Entrega de Turno</button>
+      <button type="submit">Registrar Entrega de Turno</button>
     </form>
   </div>
-
-  <script>
-    function enviarWhatsApp() {
-      const textoWA = 
-        "*📋 ENTREGA DE TURNO - FARMACIA CENTRAL HIRUDAG*\n" +
-        "*Turno:* " + document.getElementById('turno').value + "\n" +
-        "*Entrega:* " + document.getElementById('quienEntrega').value + "\n" +
-        "*Recibe:* " + document.getElementById('quienRecibe').value + "\n\n" +
-        "*💊 CONTROLADOS (Circular Oficial):* " + document.getElementById('estadoControlados').value + "\n" +
-        "• Diazepam: " + document.getElementById('m1').value + "\n" +
-        "• Sulf. Efedrina: " + document.getElementById('m2').value + "\n" +
-        "• Morfina: " + document.getElementById('m3').value + "\n" +
-        "• Fentanilo: " + document.getElementById('m4').value + "\n" +
-        "• Tramadol: " + document.getElementById('m5').value + "\n" +
-        "• Midazolam: " + document.getElementById('m6').value + "\n" +
-        "• Ketamina: " + document.getElementById('m7').value + "\n" +
-        "• Naloxona: " + document.getElementById('m8').value + "\n" +
-        "• Folios: " + (document.getElementById('folios').value || "N/A") + "\n\n" +
-        "*🦠 VISADO INFECTOLOGÍA:* " + document.getElementById('infectologia').value + "\n" +
-        "*❄️ NEVERAS:* " + document.getElementById('temperatura').value + "\n" +
-        "*🏥 UNIDOSIS/URG:* " + document.getElementById('unidosis').value + "\n" +
-        "*📝 OBS:* " + (document.getElementById('observaciones').value || "Sin novedad");
-
-      window.open("https://wa.me" + encodeURIComponent(textoWA), "_blank");
-    }
-  </script>
 </body>
 </html>
