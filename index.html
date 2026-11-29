@@ -41,7 +41,7 @@
       
       <h3>1. Datos del Relevo de Guardia</h3>
       <label>Fecha y Hora de Entrega:</label>
-      <input type="datetime-local" id="fechaHora" name="Fecha_Hora" required>
+     <input type="text" id="fechaHora" name="Fecha_Hora" required>
 
       <label>Turno que entrega:</label>
       <select id="turno" name="Turno" required>
@@ -134,7 +134,7 @@
   <script>
     const ahora = new Date();
     ahora.setMinutes(ahora.getMinutes() - ahora.getTimezoneOffset());
-    document.getElementById('fechaHora').value = ahora.toISOString().slice(0, 16);
+  document.getElementById('fechaHora').value = ahora.toLocaleDateString('es-DO') + ' ' + ahora.toLocaleTimeString('es-DO', {hour: '2-digit', minute:'2-digit'});
 
     function descargarPDF() {
       const elemento = document.getElementById('documento-pdf');
