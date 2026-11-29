@@ -19,8 +19,6 @@
     th, td { border: 1px solid #cbd5e1; padding: 8px; text-align: left; }
     th { background-color: #004b73; color: white; font-size: 13px; }
     td input { margin-top: 0; padding: 6px; text-align: center; font-weight: bold; }
-    .firmas-pdf { display: flex; justify-content: space-between; margin-top: 35px; gap: 20px; }
-    .firma-box { width: 48%; border-top: 1px solid #333; text-align: center; padding-top: 6px; font-size: 12px; color: #444; }
     button { margin-top: 25px; width: 100%; padding: 14px; background: #004b73; color: white; border: none; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; transition: background 0.2s; }
     button:hover { background: #29abe2; }
     .btn-whatsapp { display: none; margin-top: 12px; width: 100%; padding: 14px; background: #25D366; color: white; text-align: center; text-decoration: none; border-radius: 6px; font-size: 16px; font-weight: bold; box-sizing: border-box; }
@@ -41,7 +39,7 @@
     <form id="turnoForm">
       <h3>1. Datos del Relevo de Guardia</h3>
       <label>Fecha y Hora de Entrega:</label>
-      <input type="text" id="fechaHora" name="Fecha_Hora" readonly>
+      <input type="datetime-local" id="fechaHora" name="Fecha_Hora" required>
 
       <label>Turno que entrega:</label>
       <select id="turno" name="Turno" required>
@@ -123,11 +121,6 @@
       <label>Quiebres de stock / Fallas / Observaciones:</label>
       <textarea id="observaciones" name="Observaciones" rows="3" placeholder="Detalles adicionales, entrega de llaves o novedades..."></textarea>
 
-      <div class="firmas-pdf">
-        <div class="firma-box">Firma de quien ENTREGA</div>
-        <div class="firma-box">Firma de quien RECIBE</div>
-      </div>
-
       <button type="submit" id="btnEnviar" data-html2canvas-ignore="true">1. Registrar Entrega y Descargar PDF</button>
       <div id="mensaje-estado" data-html2canvas-ignore="true"></div>
       <a id="btnWhatsApp" class="btn-whatsapp" target="_blank" data-html2canvas-ignore="true">2. 📲 Enviar Texto al Grupo de WhatsApp</a>
@@ -135,34 +128,42 @@
   </div>
 
   <script>
+    // Cargar fecha y hora actual por defecto, pero editable
     const ahora = new Date();
-    document.getElementById('fechaHora').value = ahora.toLocaleDateString('es-DO') + ' ' + ahora.toLocaleTimeString('es-DO', {hour: '2-digit', minute:'2-digit'});
+    ahora.setMinutes(ahora.getMinutes() - ahora.getTimezoneOffset());
+    document.getElementById('fechaHora').value = ahora.toISOString().slice(0, 16);
 
     const form = document.getElementById('turnoForm');
     const estado = document.getElementById('mensaje-estado');
     const btn = document.getElementById('btnEnviar');
     const btnWA = document.getElementById('btnWhatsApp');
 
-    form.addEventListener('submit', async function(e) {
+    form.addEventListener('submit', function(e) {
       e.preventDefault();
       btn.disabled = true;
-      btn.textContent = 'Generando PDF y enviando correo...';
+      btn.textContent = 'Procesando PDF y enviando...';
+
+      const fechaVal = document.getElementById('fechaHora').value.replace('T', ' ');
 
       // 1. Generar y descargar PDF
       const elemento = document.getElementById('documento-pdf');
-      const fechaArchivo = new Date().toISOString().slice(0,10);
-      await html2pdf().set({
-        margin: 0.35,
+      const fechaArchivo = fechaVal.slice(0, 10) || 'Reporte';
+      const opt = {
+        margin: 0.3,
         filename: 'Entrega_Turno_Farmacia_' + fechaArchivo + '.pdf',
         image: { type: 'jpeg', quality: 0.98 },
-        html2canvas: { scale: 2 },
+        html2canvas: { scale: 2, useCORS: true },
         jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' }
-      }).from(elemento).save();
+      };
+      
+      if (typeof html2pdf !== 'undefined') {
+        html2pdf().set(opt).from(elemento).save();
+      }
 
       // 2. Preparar texto para WhatsApp
       const textoWA = 
         "*📋 ENTREGA DE TURNO - FARMACIA CENTRAL HIRUDAG*\n" +
-        "*Fecha/Hora:* " + document.getElementById('fechaHora').value + "\n" +
+        "*Fecha/Hora:* " + fechaVal + "\n" +
         "*Turno:* " + document.getElementById('turno').value + "\n" +
         "*Entrega:* " + document.getElementById('quienEntrega').value + "\n" +
         "*Recibe:* " + document.getElementById('quienRecibe').value + "\n\n" +
@@ -175,3 +176,5 @@
         "• Midazolam: " + document.getElementById('m6').value + "\n" +
         "• Ketamina: " + document.getElementById('m7').value + "\n" +
         "• Naloxona: " + document.getElementById('m8').value + "\n" +
+        "• Folios: " + (document.getElementById('folios').value || "N/A") + "\n\n" +
+        "*🦠 VISADO INFECTOLOGÍA:* " + document.getElementById('infectologia').value + "\n" +
