@@ -9,7 +9,7 @@
     body { font-family: Arial, sans-serif; max-width: 680px; margin: 20px auto; padding: 15px; background: #f0f4f8; }
     .card { background: white; padding: 25px; border-radius: 10px; box-shadow: 0 3px 10px rgba(0,0,0,0.1); border-top: 6px solid #004b73; }
     .header-hospital { display: flex; align-items: center; gap: 15px; border-bottom: 2px solid #29abe2; padding-bottom: 15px; margin-bottom: 20px; }
-    .logo-h { font-size: 46px; font-weight: 900; color: #004b73; line-height: 1; }
+    .logo-h { font-size: 46px; font-weight: 900; color: #004b73; background: linear-gradient(90deg, #004b73 50%, #29abe2 50%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; line-height: 1; }
     .hospital-info h1 { margin: 0; font-size: 16px; color: #004b73; text-transform: uppercase; letter-spacing: 0.5px; }
     .hospital-info p { margin: 4px 0 0; font-size: 14px; font-weight: bold; color: #29abe2; }
     h3 { color: #004b73; margin-top: 22px; font-size: 15px; background: #eef6fb; padding: 9px 12px; border-left: 4px solid #29abe2; border-radius: 0 4px 4px 0; }
@@ -19,14 +19,12 @@
     th, td { border: 1px solid #cbd5e1; padding: 8px; text-align: left; }
     th { background-color: #004b73; color: white; font-size: 13px; }
     td input { margin-top: 0; padding: 6px; text-align: center; font-weight: bold; }
-    .btn-grupo { margin-top: 22px; display: flex; flex-direction: column; gap: 10px; }
-    .btn { width: 100%; padding: 14px; color: white; border: none; border-radius: 6px; font-size: 15px; font-weight: bold; cursor: pointer; text-align: center; }
-    .btn-pdf { background: #475569; }
+    button { margin-top: 12px; width: 100%; padding: 14px; background: #004b73; color: white; border: none; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; transition: background 0.2s; }
+    button:hover { background: #29abe2; }
+    .btn-pdf { background: #475569; margin-top: 25px; }
     .btn-pdf:hover { background: #334155; }
     .btn-wa { background: #25D366; }
     .btn-wa:hover { background: #1ebe5d; }
-    .btn-enviar { background: #004b73; font-size: 16px; }
-    .btn-enviar:hover { background: #29abe2; }
   </style>
 </head>
 <body>
@@ -39,7 +37,8 @@
       </div>
     </div>
 
-    <form action="https://formspree.io" method="POST">
+    <form action="https://formspree.io/f/xeagwdpa" method="POST">
+      
       <h3>1. Datos del Relevo de Guardia</h3>
       <label>Fecha y Hora de Entrega:</label>
       <input type="datetime-local" id="fechaHora" name="Fecha_Hora" required>
@@ -52,10 +51,10 @@
       </select>
 
       <label>Quien ENTREGA (Nombre y cargo):</label>
-      <input type="text" id="quienEntrega" name="Quien_Entrega" required placeholder="Ej. Lic. María Pérez – Farmacéutica">
+      <input type="text" id="quienEntrega" name="Quien Entrega" required placeholder="Ej. Lic. María Pérez – Farmacéutica">
 
       <label>Quien RECIBE (Nombre y cargo):</label>
-      <input type="text" id="quienRecibe" name="Quien_Recibe" required placeholder="Ej. Aux. Carlos Gómez – Técnico de Farmacia">
+      <input type="text" id="quienRecibe" name="Recibe" required placeholder="Ej. Aux. Carlos Gómez – Técnico de Farmacia">
 
       <h3>2. Medicamentos Sujetos a Receta Médica Controlada (Circular Oficial)</h3>
       <label>Verificación física, libro de control y recetas médicas controladas:</label>
@@ -72,23 +71,47 @@
           </tr>
         </thead>
         <tbody>
-          <tr><td>1. Diazepam</td><td><input type="number" id="m1" name="1_Diazepam" min="0" required placeholder="0"></td></tr>
-          <tr><td>2. Sulfato de efedrina</td><td><input type="number" id="m2" name="2_Sulfato_Efedrina" min="0" required placeholder="0"></td></tr>
-          <tr><td>3. Morfina</td><td><input type="number" id="m3" name="3_Morfina" min="0" required placeholder="0"></td></tr>
-          <tr><td>4. Fentanilo</td><td><input type="number" id="m4" name="4_Fentanilo" min="0" required placeholder="0"></td></tr>
-          <tr><td>5. Tramadol</td><td><input type="number" id="m5" name="5_Tramadol" min="0" required placeholder="0"></td></tr>
-          <tr><td>6. Midazolam</td><td><input type="number" id="m6" name="6_Midazolam" min="0" required placeholder="0"></td></tr>
-          <tr><td>7. Ketamina</td><td><input type="number" id="m7" name="7_Ketamina" min="0" required placeholder="0"></td></tr>
-          <tr><td>8. Naloxona</td><td><input type="number" id="m8" name="8_Naloxona" min="0" required placeholder="0"></td></tr>
+          <tr>
+            <td>1. Diazepam</td>
+            <td><input type="number" id="m1" name="1_Diazepam" min="0" required placeholder="0"></td>
+          </tr>
+          <tr>
+            <td>2. Sulfato de efedrina</td>
+            <td><input type="number" id="m2" name="2_Sulfato_Efedrina" min="0" required placeholder="0"></td>
+          </tr>
+          <tr>
+            <td>3. Morfina</td>
+            <td><input type="number" id="m3" name="3_Morfina" min="0" required placeholder="0"></td>
+          </tr>
+          <tr>
+            <td>4. Fentanilo</td>
+            <td><input type="number" id="m4" name="4_Fentanilo" min="0" required placeholder="0"></td>
+          </tr>
+          <tr>
+            <td>5. Tramadol</td>
+            <td><input type="number" id="m5" name="5_Tramadol" min="0" required placeholder="0"></td>
+          </tr>
+          <tr>
+            <td>6. Midazolam</td>
+            <td><input type="number" id="m6" name="6_Midazolam" min="0" required placeholder="0"></td>
+          </tr>
+          <tr>
+            <td>7. Ketamina</td>
+            <td><input type="number" id="m7" name="7_Ketamina" min="0" required placeholder="0"></td>
+          </tr>
+          <tr>
+            <td>8. Naloxona</td>
+            <td><input type="number" id="m8" name="8_Naloxona" min="0" required placeholder="0"></td>
+          </tr>
         </tbody>
       </table>
 
       <label>Folios de recetas controladas recibidas en el turno:</label>
-      <input type="text" id="folios" name="Folios_Recetas_Controladas" placeholder="Ej. Recetas archivadas: #101 a #105">
+      <input type="text" id="folios" name="Folios_Recetas_Controladas" placeholder="Ej. Recetas archivadas: #101 a #105 (o 'Sin despachos en el turno')">
 
       <h3>3. Visado de Antibióticos (Infectología y Farmacia Central)</h3>
       <label>Control de antibióticos visados / pendientes de autorización por Infectología:</label>
-      <textarea id="infectologia" name="Visado_Antibioticos_Infectologia" rows="2" required placeholder="Indicar antibióticos despachados con visado o escribir 'Sin novedades'..."></textarea>
+      <textarea id="infectologia" name="Visado_Antibioticos_Infectologia" rows="2" required placeholder="Indicar antibióticos despachados con visado de Infectología, pendientes de aprobación o escribir 'Sin novedades'..."></textarea>
 
       <h3>4. Cadena de Frío y Operatividad del Servicio</h3>
       <label>Temperatura de Neveras (°C):</label>
@@ -100,10 +123,10 @@
       <label>Quiebres de stock / Fallas / Observaciones:</label>
       <textarea id="observaciones" name="Observaciones" rows="3" placeholder="Detalles adicionales, entrega de llaves o novedades..."></textarea>
 
-      <div class="btn-grupo" data-html2canvas-ignore="true">
-        <button type="button" class="btn btn-pdf" onclick="descargarPDF()">📄 1. Descargar PDF</button>
-        <button type="button" class="btn btn-wa" onclick="enviarWhatsApp()">📲 2. Enviar Texto al Grupo de WhatsApp</button>
-        <button type="submit" class="btn btn-enviar">✅ 3. Registrar Entrega (Enviar a Formspree y Correo)</button>
+      <div data-html2canvas-ignore="true">
+        <button type="button" class="btn-pdf" onclick="descargarPDF()">📄 1. Descargar PDF</button>
+        <button type="button" class="btn-wa" onclick="enviarWhatsApp()">📲 2. Enviar por WhatsApp</button>
+        <button type="submit">✅ 3. Registrar Entrega de Turno</button>
       </div>
     </form>
   </div>
